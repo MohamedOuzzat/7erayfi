@@ -35,6 +35,6 @@ class AdminController extends Controller
     {
         $postReport = Post::where('report_count', '>', 6)->get();
 
-        return view('/report', compact('postReport'));
+        return view('report', compact('postReport'));
     }
 }

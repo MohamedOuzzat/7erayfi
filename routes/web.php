@@ -9,17 +9,14 @@ use App\Http\Controllers\CommentController;
 use App\Http\Controllers\CoursController;
 use App\Http\Controllers\DemandeController;
 use App\Http\Controllers\OfferController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
-Route::get('/blocke', function () {
-    return view('blocke');
-});
+Route::get('/', [PageController::class, 'welcome']);
+Route::get('/blocke', [PageController::class, 'blocke']);
 
 Route::get('/auth/google', [GoogleController::class, 'redirect'])->name('auth.google');
 Route::get('/auth/google/callback', [GoogleController::class, 'callback']);
@@ -32,9 +29,7 @@ Route::post('/signUp', [AuthController::class, 'signUp'])->name('user.signup');
 Route::post('/signOut', [AuthController::class, 'signOut'])->name('user.signout');
 
 Route::middleware(['auth', 'deblocke'])->group(function () {
-    Route::get('/profile', function () {
-        return view('profile');
-    })->name('user.profile');
+    Route::get('/profile', [PageController::class, 'profile'])->name('user.profile');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/userProduct/{id}', [ProfileController::class, 'UserProfile'])->name('show.profile');
 
@@ -71,9 +66,7 @@ Route::middleware(['auth', 'deblocke'])->group(function () {
     Route::post('/products', [ProductController::class, 'store'])->name('products.store');
     Route::put('/products/{id}/achete', [ProductController::class, 'AcheteProduct'])->name('achete.product');
     Route::put('/products/{id}/vendu', [ProductController::class, 'VenduProduct'])->name('vendu.product');
-    Route::get('/MyProduct', function () {
-        return view('MyProduct');
-    })->name('myProduct');
+    Route::get('/MyProduct', [PageController::class, 'myProduct'])->name('myProduct');
 
 });
 
@@ -86,6 +79,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/category', [CategoryController::class, 'index'])->name('category.index');
     Route::post('/category', [CategoryController::class, 'store'])->name('category.store');
     Route::put('/category/{id}', [CategoryController::class, 'update'])->name('category.update');
-    Route::delete('/category/{id}',[CategoryController::class, 'destroy'])->name('category.destroy');
+    Route::delete('/category/{id}', [CategoryController::class, 'destroy'])->name('category.destroy');
 
 });
