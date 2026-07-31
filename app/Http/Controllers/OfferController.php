@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
-use Illuminate\Http\Request;
-use App\Models\Offer;
 use App\Http\Requests\OfferRequest;
+use App\Models\Category;
+use App\Models\Offer;
 
 class OfferController extends Controller
 {
@@ -23,6 +22,7 @@ class OfferController extends Controller
         }
 
         $categorys = Category::all();
+
         return view('offer', compact('offers', 'categorys'));
     }
 
@@ -42,7 +42,7 @@ class OfferController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('photo')) {
-            $filename = time() . '.' . $request->file('photo')->getClientOriginalExtension();
+            $filename = time().'.'.$request->file('photo')->getClientOriginalExtension();
             $request->file('photo')->move(public_path('image'), $filename);
             $data['photo'] = $filename;
         }
@@ -53,6 +53,7 @@ class OfferController extends Controller
         ]));
 
         auth()->user()->increment('solde', 15);
+
         return redirect()->route('offer.index');
     }
 
@@ -62,6 +63,7 @@ class OfferController extends Controller
     public function show($id)
     {
         $offer = Offer::findOrFail($id);
+
         return view('Offer.show', compact('offer'));
     }
 
@@ -72,6 +74,7 @@ class OfferController extends Controller
     {
         $offer = Offer::findOrFail($id);
         $this->authorize('update', $offer);
+
         return view('Offer.edit', compact('offer'));
     }
 
@@ -86,12 +89,13 @@ class OfferController extends Controller
 
         // Handle photo upload
         if ($request->hasFile('photo')) {
-            $filename = time() . '.' . $request->file('photo')->getClientOriginalExtension();
+            $filename = time().'.'.$request->file('photo')->getClientOriginalExtension();
             $request->file('photo')->move(public_path('image'), $filename);
             $validate['photo'] = $filename;
         }
 
         $offer->update($validate);
+
         return redirect()->route('offer.index');
     }
 
@@ -103,6 +107,7 @@ class OfferController extends Controller
         $offer = Offer::findOrFail($id);
         $this->authorize('delete', $offer);
         $offer->delete();
+
         return redirect()->route('offer.index');
     }
 }

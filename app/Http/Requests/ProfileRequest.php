@@ -19,14 +19,14 @@ class ProfileRequest extends FormRequest
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
-   public function rules(): array
-{
-    return [
-        'name' => 'required|string|max:255',
-        'localisation' => 'nullable|string',
-        'phone_number' => 'nullable|string|regex:/^[0-9+\-\s]+$/',
-        'profile_photo'=>'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
-        'biographie' => 'nullable|string'
-    ];
-}
+    public function rules(): array
+    {
+        return [
+            'name' => 'required|string|max:255',
+            'localisation' => 'nullable|string',
+            'phone_number' => 'nullable|string|regex:/^[0-9+\-\s]+$/',
+            'profile_photo' => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
+            'biographie' => 'nullable|string',
+        ];
+    }
 }

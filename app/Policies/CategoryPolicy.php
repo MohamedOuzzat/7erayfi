@@ -4,7 +4,6 @@ namespace App\Policies;
 
 use App\Models\Category;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class CategoryPolicy
 {
@@ -37,7 +36,7 @@ class CategoryPolicy
      */
     public function update(User $user, Category $category): bool
     {
-        return  $user->role_id == 1;
+        return $user->role_id == 1;
     }
 
     /**
@@ -45,7 +44,7 @@ class CategoryPolicy
      */
     public function delete(User $user, Category $category): bool
     {
-        return  $user->role_id == 1;
+        return $user->role_id == 1;
     }
 
     /**
@@ -53,7 +52,7 @@ class CategoryPolicy
      */
     public function restore(User $user, Category $category): bool
     {
-        return  $user->role_id == 1;
+        return $user->role_id == 1;
     }
 
     /**
@@ -61,6 +60,6 @@ class CategoryPolicy
      */
     public function forceDelete(User $user, Category $category): bool
     {
-        return  $user->role_id == 1;
+        return $user->role_id == 1;
     }
 }

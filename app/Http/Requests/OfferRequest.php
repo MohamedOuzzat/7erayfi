@@ -20,15 +20,15 @@ class OfferRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title'       => 'required|string|max:255',
-            'ville'       => 'nullable|string|max:255',      
-            'location'    => 'nullable|string|max:255',
-            'salaire'     => 'nullable|numeric',
+            'title' => 'required|string|max:255',
+            'ville' => 'nullable|string|max:255',
+            'location' => 'nullable|string|max:255',
+            'salaire' => 'nullable|numeric',
             'description' => 'nullable|string',
-            'photo'       => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'category_id' => 'nullable|exists:categories,id',
-            'start_date'  => 'nullable|date',
-            'end_date'    => 'nullable|date',
+            'start_date' => 'nullable|date',
+            'end_date' => 'nullable|date',
         ];
     }
 }

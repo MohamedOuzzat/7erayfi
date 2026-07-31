@@ -12,11 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'admin'    => \App\Http\Middleware\EnsureUserIsAdmin::class,
-            'deblocke'=> \App\Http\Middleware\EnsureUserIsBlocke::class
+            'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
+            'deblocke' => \App\Http\Middleware\EnsureUserIsBlocke::class,
         ]);
     })
-    ->withExceptions(function (Exceptions $exceptions): void {
-
-    })
+    ->withExceptions(function (Exceptions $exceptions): void {})
     ->create();

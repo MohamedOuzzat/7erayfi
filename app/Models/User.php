@@ -7,12 +7,6 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 // ✅ Add all missing imports
-use App\Models\Cours;
-use App\Models\Post;
-use App\Models\Order;
-use App\Models\Offer;
-use App\Models\Product;
-use App\Models\Message;
 
 class User extends Authenticatable
 {
@@ -47,24 +41,29 @@ class User extends Authenticatable
     }
 
     public function cours()
-         {
-         return $this->hasMany(Cours::class);
-         }
+    {
+        return $this->hasMany(Cours::class);
+    }
+
     public function posts()
-         {
-         return $this->hasMany(Post::class);
-          }
+    {
+        return $this->hasMany(Post::class);
+    }
+
     public function orders()
-        {
-         return $this->hasMany(Order::class);
-          }
+    {
+        return $this->hasMany(Order::class);
+    }
+
     public function offers()
-         {
-         return $this->hasMany(Offer::class);
-         }
-    public function products()  {
-         return $this->hasMany(Product::class);
-         }
+    {
+        return $this->hasMany(Offer::class);
+    }
+
+    public function products()
+    {
+        return $this->hasMany(Product::class);
+    }
 
     public function sentMessages()
     {

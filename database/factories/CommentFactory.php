@@ -2,9 +2,10 @@
 
 namespace Database\Factories;
 
+use App\Models\Post;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Comment>
@@ -12,6 +13,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class CommentFactory extends Factory
 {
     use HasFactory;
+
     /**
      * Define the model's default state.
      *
@@ -20,9 +22,9 @@ class CommentFactory extends Factory
     public function definition(): array
     {
         return [
-        'user_id'=>fake()->numberBetween(0,10),
-        'post_id'=>fake()->numberBetween(0,10),
-        'description'=>fake()->text(),
+            'user_id' => User::factory(),
+            'post_id' => Post::factory(),
+            'description' => fake()->text(),
         ];
     }
 }

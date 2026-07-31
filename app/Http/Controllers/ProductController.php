@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ProductRequest;
 use App\Models\Category;
-use Illuminate\Http\Request;
 use App\Models\Product;
 
 class ProductController extends Controller
@@ -14,9 +13,10 @@ class ProductController extends Controller
      */
     public function index()
     {
-        $products = Product::orderBy('id','DESC')->where('status', 'disponible')->get();
+        $products = Product::orderBy('id', 'DESC')->where('status', 'disponible')->get();
         $categorys = Category::all();
-        return view('Products', compact('products', 'categorys'));
+
+        return view('products', compact('products', 'categorys'));
     }
 
     /**
@@ -36,7 +36,7 @@ class ProductController extends Controller
 
         if ($request->hasFile('photo')) {
             $file = $request->file('photo');
-            $filename = time() . '.' . $file->getClientOriginalExtension();
+            $filename = time().'.'.$file->getClientOriginalExtension();
             $file->move(public_path('image'), $filename);
             $data['photo'] = $filename;
         }
@@ -47,6 +47,7 @@ class ProductController extends Controller
         ]));
 
         auth()->user()->increment('solde', 2);
+
         return redirect()->route('products.index');
     }
 
@@ -56,6 +57,7 @@ class ProductController extends Controller
     public function show($id)
     {
         $product = Product::findOrFail($id);
+
         return view('Product.show', compact('product'));
     }
 
@@ -66,6 +68,7 @@ class ProductController extends Controller
     {
         $product = Product::findOrFail($id);
         $this->authorize('update', $product);
+
         return view('Product.edit', compact('product'));
     }
 
@@ -79,6 +82,7 @@ class ProductController extends Controller
         $product = Product::findOrFail($id);
         $this->authorize('update', $product);
         $product->update($validate);
+
         return redirect()->route('product.index');
     }
 
@@ -90,25 +94,25 @@ class ProductController extends Controller
         $product = Product::findOrFail($id);
         $this->authorize('delete', $product);
         $product->delete();
+
         return redirect()->route('product.index');
     }
 
     public function AcheteProduct($id)
-{
-    $product = Product::findOrFail($id);
-    $user = auth()->user();
+    {
+        $product = Product::findOrFail($id);
+        $user = auth()->user();
 
+        if ($user->solde < $product->price) {
+            return redirect()->route('products.index')->with('error', 'Insufficient balance to buy this product.');
+        }
 
-    if ($user->solde < $product->price) {
-        return redirect()->route('products.index')->with('error', 'Insufficient balance to buy this product.');
+        $product->user()->increment('solde', $product->price);
+        $user->decrement('solde', $product->price);
+        $product->update(['status' => 'vendu', 'user_id' => $user->id]);
+
+        return redirect()->route('products.index')->with('success', 'Product purchased successfully!');
     }
-
-    $product->user()->increment('solde', $product->price);
-    $user->decrement('solde', $product->price);
-    $product->update(['status' => 'vendu', 'user_id' => $user->id]);
-
-    return redirect()->route('products.index')->with('success', 'Product purchased successfully!');
-}
 
     public function VenduProduct($id)
     {

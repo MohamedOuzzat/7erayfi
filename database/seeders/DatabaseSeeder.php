@@ -2,13 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\Cours;
-use App\Models\Departement;
-use App\Models\Order;
-use App\Models\Post;
-use App\Models\Product;
-use App\Models\User;
 use App\Models\Role;
+use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -21,12 +16,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-          User::factory()->create([
+        User::factory()->create([
             'name' => 'admin',
-            'role_id'=>1,
+            'role_id' => 1,
             'email' => 'admin@example.com',
-            'status'=>'client',
-            'condition'=>'deblocke'
+            'status' => 'client',
+            'condition' => 'deblocke',
         ]);
 
         $this->call([
@@ -42,23 +37,17 @@ class DatabaseSeeder extends Seeder
 
         ]);
 
-
-
         User::factory(20)->create([
 
-            'role_id'=>2,
-            'condition'=>'deblocke',
-            ]);
+            'role_id' => 2,
+            'condition' => 'deblocke',
+        ]);
 
         Role::factory()->create(
-        ['status'=>'admin'],
-       );
-       Role::factory()->create([
-         'status'=>'user',
-       ]);
+            ['status' => 'admin'],
+        );
+        Role::factory()->create([
+            'status' => 'user',
+        ]);
     }
 }
-
-
-
-

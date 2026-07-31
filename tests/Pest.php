@@ -12,8 +12,30 @@
 */
 
 pest()->extend(Tests\TestCase::class)
- // ->use(Illuminate\Foundation\Testing\RefreshDatabase::class)
+    ->use(Illuminate\Foundation\Testing\RefreshDatabase::class)
+    ->beforeEach(function () {
+        App\Models\Role::firstOrCreate(['status' => 'admin']);
+        App\Models\Role::firstOrCreate(['status' => 'user']);
+    })
     ->in('Feature');
+
+function user(array $attributes = []): App\Models\User
+{
+    return App\Models\User::factory()->create(array_merge([
+        'role_id' => 2,
+        'status' => 'client',
+        'condition' => 'deblocke',
+    ], $attributes));
+}
+
+function admin(array $attributes = []): App\Models\User
+{
+    return App\Models\User::factory()->create(array_merge([
+        'role_id' => 1,
+        'status' => 'client',
+        'condition' => 'deblocke',
+    ], $attributes));
+}
 
 /*
 |--------------------------------------------------------------------------

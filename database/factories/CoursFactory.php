@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Category;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,11 +19,11 @@ class CoursFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id'=>fake()->numberBetween(0,10),
-            'title'=>fake()->name(),
-            'article'=>fake()->text(),
-            'category_id'=>fake()->numberBetween(0,12),
-            'url'=>fake()->url(),
+            'user_id' => User::factory(),
+            'title' => fake()->name(),
+            'article' => fake()->text(),
+            'category_id' => Category::factory(),
+            'url' => null,
         ];
     }
 }

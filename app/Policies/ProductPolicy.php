@@ -4,7 +4,6 @@ namespace App\Policies;
 
 use App\Models\Product;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class ProductPolicy
 {
@@ -45,7 +44,7 @@ class ProductPolicy
      */
     public function delete(User $user, Product $product): bool
     {
-        return $user->id == $product->user_id || $user->role_id ==1;
+        return $user->id == $product->user_id || $user->role_id == 1;
     }
 
     /**
@@ -53,7 +52,7 @@ class ProductPolicy
      */
     public function restore(User $user, Product $product): bool
     {
-        return $user->id == $product->user_id ;
+        return $user->id == $product->user_id;
     }
 
     /**
@@ -61,6 +60,6 @@ class ProductPolicy
      */
     public function forceDelete(User $user, Product $product): bool
     {
-        return $user->role_id ==1;
+        return $user->role_id == 1;
     }
 }

@@ -4,7 +4,6 @@ namespace App\Policies;
 
 use App\Models\Cours;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class CoursPolicy
 {
@@ -61,6 +60,6 @@ class CoursPolicy
      */
     public function forceDelete(User $user, Cours $cours): bool
     {
-        return  $user->role_id == 1;
+        return $user->role_id == 1;
     }
 }

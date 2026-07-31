@@ -15,9 +15,10 @@ class EnsureUserIsBlocke
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(auth()->user()->condition=='blocke'){
+        if (auth()->user()->condition == 'blocke') {
             return redirect('/blocke')->with('error', 'Access denied.');
         }
+
         return $next($request);
     }
 }

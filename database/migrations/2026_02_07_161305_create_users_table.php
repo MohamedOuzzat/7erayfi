@@ -16,8 +16,8 @@ return new class extends Migration
             $table->string('google_id')->nullable();
             $table->string('name');
             $table->foreignId('role_id')->nullable()->constrained();
-            $table->enum('status',['artisan','client']);
-            $table->enum('condition',['blocke','deblocke'])->default('deblocke');
+            $table->enum('status', ['artisan', 'client']);
+            $table->enum('condition', ['blocke', 'deblocke'])->default('deblocke');
             $table->string('email')->unique();
             $table->float('solde')->default(0);
             $table->integer('vues')->default(0);

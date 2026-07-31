@@ -2,9 +2,10 @@
 
 namespace Database\Factories;
 
+use App\Models\Category;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Product>
@@ -12,6 +13,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class ProductFactory extends Factory
 {
     use HasFactory;
+
     /**
      * Define the model's default state.
      *
@@ -20,12 +22,13 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
-            'name'=>fake()->name(),
-            'user_id'=>fake()->numberBetween(1,20),
-            'price'=>fake()->numberBetween(10,200),
-            'description'=>fake()->text(),
-            'category_id'=>fake()->numberBetween(0,12),
-            'order_id'=>fake()->numberBetween(0,10),
+            'name' => fake()->name(),
+            'user_id' => User::factory(),
+            'price' => fake()->numberBetween(10, 200),
+            'description' => fake()->text(),
+            'category_id' => Category::factory(),
+            'order_id' => null,
+            'status' => 'disponible',
         ];
     }
 }

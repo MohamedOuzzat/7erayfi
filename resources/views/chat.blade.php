@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght;0,400;0,500;0,600;0,700;1,400&family=Tajawal:wght@300;400;500;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
   <meta name="csrf-token" content="{{ csrf_token() }}">
+  @vite('resources/js/app.js')
 
   <style>
     body { background-color: var(--bg); color: var(--ink); font-family: 'Tajawal', sans-serif; }
@@ -286,7 +287,6 @@
       <div class="chat-main">
         @if(isset($receiver))
           <script>const RECEIVER_ID = {{ $receiver->id }};</script>
-
           <!-- Chat Header -->
           <div class="chat-header">
             <div class="user-avatar">{{ strtoupper(substr($receiver->name, 0, 1)) }}</div>
@@ -332,6 +332,17 @@
 
   <script>
     const CSRF = document.querySelector('meta[name="csrf-token"]').content;
+    const AUTH_ID = {{ auth()->id() }};
+
+    // Real-time: listen for incoming messages from the selected user
+    if (typeof window.Echo !== 'undefined' && typeof window.Echo.connector !== 'undefined') {
+      window.Echo.private('chat.' + AUTH_ID)
+        .listen('MessageSent', (e) => {
+          if (typeof RECEIVER_ID !== 'undefined' && String(e.sender_id) === String(RECEIVER_ID)) {
+            addMessage(e.message, 'received');
+          }
+        });
+    }
 
     // Theme
     (function(){var t=localStorage.getItem('7rayfi-theme')||'dark';document.documentElement.setAttribute('data-theme',t);setIcon(t);})();
@@ -390,10 +401,16 @@
 
       const time = new Date().toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'});
 
-      wrapper.innerHTML = `
-        <div class="msg-bubble">${text}</div>
-        <div class="msg-time">${time}</div>
-      `;
+      const bubble = document.createElement('div');
+      bubble.className = 'msg-bubble';
+      bubble.textContent = text;
+
+      const timeEl = document.createElement('div');
+      timeEl.className = 'msg-time';
+      timeEl.textContent = time;
+
+      wrapper.appendChild(bubble);
+      wrapper.appendChild(timeEl);
 
       container.appendChild(wrapper);
       container.scrollTop = container.scrollHeight;

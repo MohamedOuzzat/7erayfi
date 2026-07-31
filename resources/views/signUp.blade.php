@@ -99,7 +99,7 @@
                 </div>
                 @endif
 
-                <form method="POST" action="{{ route('user.singup') }}" id="signupForm">
+                <form method="POST" action="{{ route('user.signup') }}" id="signupForm">
                     @csrf
 
                     {{-- Name row --}}

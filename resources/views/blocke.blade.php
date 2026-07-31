@@ -30,7 +30,7 @@
     </p>
 
     <!-- Logout Button -->
-     <form action="{{ route('user.singout') }}" method="POST">
+     <form action="{{ route('user.signout') }}" method="POST">
         @csrf
 
     <button type="submit"

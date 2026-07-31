@@ -4,7 +4,6 @@ namespace App\Policies;
 
 use App\Models\Offer;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class OfferPolicy
 {
@@ -37,7 +36,7 @@ class OfferPolicy
      */
     public function update(User $user, Offer $offer): bool
     {
-        return $user->id==$offer->user_id;
+        return $user->id == $offer->user_id;
     }
 
     /**
@@ -45,7 +44,7 @@ class OfferPolicy
      */
     public function delete(User $user, Offer $offer): bool
     {
-        return $user->id==$offer->user_id || $user->role_id==1;
+        return $user->id == $offer->user_id || $user->role_id == 1;
     }
 
     /**
@@ -53,7 +52,7 @@ class OfferPolicy
      */
     public function restore(User $user, Offer $offer): bool
     {
-        return $user->id==$offer->user_id || $user->role_id==1;
+        return $user->id == $offer->user_id || $user->role_id == 1;
     }
 
     /**
@@ -61,6 +60,6 @@ class OfferPolicy
      */
     public function forceDelete(User $user, Offer $offer): bool
     {
-        return $user->id==$offer->user_id || $user->role_id==1;
+        return $user->id == $offer->user_id || $user->role_id == 1;
     }
 }

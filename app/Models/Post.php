@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-
+use Illuminate\Database\Eloquent\Model;
 
 class Post extends Model
 {
     use HasFactory;
-    protected $fillable=[
+
+    protected $fillable = [
         'title',
         'photo_URL',
         'video_URL',
@@ -18,15 +18,19 @@ class Post extends Model
         'category_id',
         'report_count',
     ];
-         public function user()
+
+    public function user()
     {
         return $this->belongsTo(User::class);
     }
-    public function comments(){
+
+    public function comments()
+    {
         return $this->hasMany(Comment::class);
     }
-    public function category (){
+
+    public function category()
+    {
         return $this->belongsTo(Category::class);
     }
-
 }

@@ -2,24 +2,24 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-
+use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
 {
     use HasFactory;
 
-    protected $fillable=[
+    protected $fillable = [
         'user_id',
-        'date_of_order'
+        'date_of_order',
     ];
 
-      public function user()
+    public function user()
     {
         return $this->belongsTo(User::class);
     }
-          public function products()
+
+    public function products()
     {
         return $this->hasMany(Product::class);
     }

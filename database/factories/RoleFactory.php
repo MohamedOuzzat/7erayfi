@@ -5,13 +5,13 @@ namespace Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Role>
  */
 class RoleFactory extends Factory
 {
     use HasFactory;
+
     /**
      * Define the model's default state.
      *
@@ -20,7 +20,7 @@ class RoleFactory extends Factory
     public function definition(): array
     {
         return [
-            'status'=>['admin','user'],
+            'status' => fake()->randomElement(['admin', 'user']),
         ];
     }
 }

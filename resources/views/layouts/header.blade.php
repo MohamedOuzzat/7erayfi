@@ -105,7 +105,7 @@
         <div class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 2)) }}</div>
       </a>
 
-      <form action="{{ route('user.singout') }}" method="POST">
+      <form action="{{ route('user.signout') }}" method="POST">
         @csrf
         @method('post')
         <button type="submit">
@@ -248,7 +248,7 @@
     <div class="mini-zel" style="margin:8px 8px;"></div>
 
     <!-- Sign out -->
-    <form action="{{ route('user.singout') }}" method="POST" id="drawer-logout-form">
+    <form action="{{ route('user.signout') }}" method="POST" id="drawer-logout-form">
       @csrf @method('post')
       <button type="submit" class="snav-d sign-out-link" style="width:100%;text-align:left;">
         <span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e05555" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>

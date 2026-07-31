@@ -2,17 +2,16 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\SingupRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
-use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-
     public function showLogin()
     {
         return view('login');
@@ -23,16 +22,16 @@ class AuthController extends Controller
         return view('signUp');
     }
 
-
     public function signUp(SingupRequest $request)
     {
         $validated = $request->validated();
 
         $user = User::create([
-            'name'     => $validated['name'],
-            'email'    => $validated['email'],
-            'condition'=>'deblocke',
-            'role_id'  =>2,
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'status' => 'client',
+            'condition' => 'deblocke',
+            'role_id' => 2,
             'password' => Hash::make($validated['password']),
         ]);
 
@@ -45,23 +44,22 @@ class AuthController extends Controller
     }
 
     public function logIn(LoginRequest $request)
-{
-    $validated = $request->validated();
+    {
+        $validated = $request->validated();
 
-    // Attempt login
-    if (!Auth::attempt($validated, $request->boolean('remember'))) {
-        return back()
-            ->withErrors(['email' => 'Invalid email or password'])
-            ->withInput($request->only('email'));
+        // Attempt login
+        if (! Auth::attempt($validated, $request->boolean('remember'))) {
+            return back()
+                ->withErrors(['email' => 'Invalid email or password'])
+                ->withInput($request->only('email'));
+        }
+
+        $user = Auth::user();
+
+        $request->session()->regenerate();
+
+        return redirect()->intended('/dashboard');
     }
-
-    $user = Auth::user();
-
-
-    $request->session()->regenerate();
-
-    return redirect()->intended('/dashboard');
-}
 
     public function signOut(Request $request)
     {

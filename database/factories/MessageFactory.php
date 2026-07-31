@@ -17,9 +17,9 @@ class MessageFactory extends Factory
     public function definition(): array
     {
         return [
-        'sender_id'=>fake()->numberBetween(1,20),
-        'receiver_id'=>fake()->numberBetween(1,20),
-        'message'=>fake()->text(),
+            'sender_id' => fake()->numberBetween(1, 20),
+            'receiver_id' => fake()->numberBetween(1, 20),
+            'message' => fake()->text(),
         ];
     }
 }

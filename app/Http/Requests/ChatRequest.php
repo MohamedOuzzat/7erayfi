@@ -23,7 +23,7 @@ class ChatRequest extends FormRequest
     {
         return [
             'receiver_id' => 'required|integer|exists:users,id',
-            'message'     => 'required|string|max:5000',
+            'message' => 'required|string|max:5000',
         ];
     }
 }

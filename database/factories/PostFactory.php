@@ -2,10 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Support\Str;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Post>
@@ -13,6 +12,7 @@ use Illuminate\Support\Str;
 class PostFactory extends Factory
 {
     use HasFactory;
+
     /**
      * Define the model's default state.
      *
@@ -21,12 +21,12 @@ class PostFactory extends Factory
     public function definition(): array
     {
         return [
-           'title'=>fake()->name(),
-           'photo_URL'=>fake()->url(),
-           'description'=>fake()->realText(),
-           'category_id'=>fake()->numberBetween(0,12),
-           'user_id'=>fake()->numberBetween(1,20),
-            'report_count'=>0,
+            'title' => fake()->name(),
+            'photo_URL' => null,
+            'description' => fake()->realText(),
+            'category_id' => null,
+            'user_id' => User::factory(),
+            'report_count' => 0,
         ];
     }
 }

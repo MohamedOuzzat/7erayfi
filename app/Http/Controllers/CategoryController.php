@@ -2,9 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Http\Requests\CategoryRequest;
-use Illuminate\Http\Request;
 use App\Models\Category;
 
 class CategoryController extends Controller
@@ -14,8 +12,9 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        $categorys=Category::all();
-        return view('category',compact('categorys'));
+        $categorys = Category::all();
+
+        return view('category', compact('categorys'));
     }
 
     /**
@@ -23,9 +22,10 @@ class CategoryController extends Controller
      */
     public function store(CategoryRequest $request)
     {
-         $this->authorize('create',Category::class);
-        $validate=$request->validated();
+        $this->authorize('create', Category::class);
+        $validate = $request->validated();
         Category::create($validate);
+
         return redirect()->route('category.index');
 
     }
@@ -41,12 +41,13 @@ class CategoryController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(CategoryRequest $request,$id)
+    public function update(CategoryRequest $request, $id)
     {
-        $validate=$request->validated();
+        $validate = $request->validated();
 
-        $category=Category::findOrFail($id);
+        $category = Category::findOrFail($id);
         $category->update($validate);
+
         return redirect()->route('category.index');
     }
 
@@ -55,10 +56,10 @@ class CategoryController extends Controller
      */
     public function destroy($id)
     {
-        $category=Category::findOrFail($id);
-        $this->authorize('delete',$category);
+        $category = Category::findOrFail($id);
+        $this->authorize('delete', $category);
         $category->delete();
+
         return redirect()->route('category.index');
     }
 }
-
