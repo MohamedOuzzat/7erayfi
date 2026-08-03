@@ -3,10 +3,9 @@ services:
     name: 7erayfi
     runtime: docker
     repo: https://github.com/MohamedOuzzat/7erayfi
-    branch: master
+    branch: main
     plan: free
     healthCheckPath: /
-    startCommand: sh -c "php artisan migrate --force --no-interaction && php artisan serve --host=0.0.0.0 --port=$PORT"
     envVars:
       - key: APP_ENV
         value: production
