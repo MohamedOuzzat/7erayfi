@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" fill="none">
+  <rect width="800" height="960" fill="#3B1F16"/>
+  <circle cx="400" cy="460" r="290" fill="#C45A3B" fill-opacity="0.22"/>
+  <!-- Pair of Saffron Babouches -->
+  <g transform="translate(150,240) rotate(-14 200 220)">
+    <path d="M90 120 C90 40 210 35 235 120 L255 340 C260 405 185 450 135 450 C85 450 65 405 70 330 Z" fill="#E7B94B" stroke="#221810" stroke-width="6"/>
+    <path d="M115 150 C115 95 195 95 205 150 L215 260 C175 280 140 280 105 260 Z" fill="#B87A1E" fill-opacity="0.45"/>
+    <path d="M160 110 V240" stroke="#FAF4E6" stroke-width="3" stroke-dasharray="6 6"/>
+  </g>
+  <g transform="translate(335,310) rotate(12 180 220)">
+    <path d="M90 120 C90 40 210 35 235 120 L255 340 C260 405 185 450 135 450 C85 450 65 405 70 330 Z" fill="#D99B26" stroke="#221810" stroke-width="6"/>
+    <path d="M115 150 C115 95 195 95 205 150 L215 260 C175 280 140 280 105 260 Z" fill="#8C5414" fill-opacity="0.45"/>
+    <path d="M160 110 V240" stroke="#FAF4E6" stroke-width="3" stroke-dasharray="6 6"/>
+  </g>
+  <text x="400" y="865" text-anchor="middle" fill="#F6EEDC" fill-opacity="0.78" font-family="Georgia, serif" font-size="24" letter-spacing="6">CUIR DE CHOUARA</text>
+</svg>

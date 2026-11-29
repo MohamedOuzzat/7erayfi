@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root {
+  /* Marrakech Daylight (Default Light Mode) */
+  --bg-primary: #f6eedc;
+  --bg-elevated: #faf4e6;
+  --bg-sunken: #ece1c9;
+  --bg-dark-section: #131c3d;
+  --text-primary: #221810;
+  --text-secondary: #5c4b3c;
+  --text-muted: #7c6a58;
+
+  /* Core Moroccan Pigments */
+  --majorelle: #1f3fbf;
+  --majorelle-hover: #173096;
+  --terracotta: #c45a3b;
+  --terracotta-soft: rgba(196, 90, 59, 0.12);
+  --saffron: #d99b26;
+  --gold: #e7b94b;
+  --emerald: #1a6b52;
+  --indigo-night: #0a1026;
+
+  /* Borders & Glows */
+  --border-ornate: rgba(164, 121, 52, 0.28);
+  --border-subtle: rgba(34, 24, 16, 0.11);
+  --glow-gold: rgba(231, 185, 75, 0.28);
+  --shadow-arch: 0 24px 60px -18px rgba(34, 24, 16, 0.22);
+}
+
+html.dark {
+  /* Moroccan Night Mode */
+  --bg-primary: #0a1026;
+  --bg-elevated: #121b3b;
+  --bg-sunken: #070c1d;
+  --bg-dark-section: #060a18;
+  --text-primary: #f6eedc;
+  --text-secondary: #d8ccb8;
+  --text-muted: #9c917e;
+
+  --majorelle: #4367f0;
+  --majorelle-hover: #5c7cf5;
+  --terracotta: #e07656;
+  --terracotta-soft: rgba(224, 118, 86, 0.16);
+  --saffron: #e7b94b;
+  --gold: #f2cb68;
+  --emerald: #2ea17d;
+
+  --border-ornate: rgba(231, 185, 75, 0.32);
+  --border-subtle: rgba(246, 238, 220, 0.12);
+  --glow-gold: rgba(242, 203, 104, 0.35);
+  --shadow-arch: 0 24px 60px -16px rgba(0, 0, 0, 0.55);
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-majorelle: var(--majorelle);
+  --color-terracotta: var(--terracotta);
+  --color-saffron: var(--saffron);
+  --color-gold: var(--gold);
+  --color-emerald: var(--emerald);
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-arabic: var(--font-amiri), var(--font-kufi), serif;
+  --font-kufi: var(--font-kufi), var(--font-amiri), sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.35s ease;
+}
+
+/* Arabic RTL typography pairing */
+html[dir="rtl"] body {
+  font-family: var(--font-kufi), var(--font-amiri), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+html[dir="rtl"] .font-display {
+  font-family: var(--font-amiri), var(--font-kufi), serif;
+}
+
+.font-arabic {
+  font-family: var(--font-amiri), var(--font-kufi), serif;
+}
+
+.font-kufi {
+  font-family: var(--font-kufi), var(--font-amiri), sans-serif;
+}
+
+/* Subtle Tadelakt Plaster + Paper-Grain Surface Texture */
+.tadelakt-texture {
+  background-image:
+    radial-gradient(at 18% 12%, rgba(231, 185, 75, 0.08) 0px, transparent 55%),
+    radial-gradient(at 85% 22%, rgba(31, 63, 191, 0.06) 0px, transparent 50%),
+    radial-gradient(at 50% 88%, rgba(196, 90, 59, 0.07) 0px, transparent 55%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Moorish Horseshoe Arch Utility */
+.moorish-arch-clip {
+  clip-path: inset(0 round 48% 48% 12px 12px / 36% 36% 12px 12px);
+}
+
+.arch-radius {
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+
+/* Marquee Keyframes */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-scroll-rtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+html[dir="rtl"] .animate-marquee {
+  animation-name: marquee-scroll-rtl;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-sunken);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--majorelle), var(--saffron));
+  border-radius: 999px;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid var(--saffron);
+  outline-offset: 3px;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

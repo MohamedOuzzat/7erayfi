@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" fill="none">
+  <rect width="800" height="960" fill="#EAE0CA"/>
+  <!-- Woven carpet body -->
+  <rect x="110" y="100" width="580" height="760" rx="14" fill="#FAF4E6" stroke="#C45A3B" stroke-width="6"/>
+  <rect x="134" y="124" width="532" height="712" rx="8" stroke="#221810" stroke-width="3" stroke-dasharray="10 8" stroke-opacity="0.45"/>
+  <!-- Beni Ourain hand-drawn charcoal diamonds -->
+  <g stroke="#221810" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M400 180 L580 340 L400 500 L220 340 Z"/>
+    <path d="M400 440 L580 600 L400 760 L220 600 Z"/>
+    <path d="M400 265 L475 340 L400 415 L325 340 Z" stroke="#C45A3B" stroke-width="7"/>
+    <path d="M400 525 L475 600 L400 675 L325 600 Z" stroke="#D99B26" stroke-width="7"/>
+  </g>
+  <!-- Fringes -->
+  <g stroke="#221810" stroke-width="4" stroke-opacity="0.65">
+    <line x1="150" y1="60" x2="150" y2="100"/><line x1="210" y1="60" x2="210" y2="100"/>
+    <line x1="270" y1="60" x2="270" y2="100"/><line x1="330" y1="60" x2="330" y2="100"/>
+    <line x1="400" y1="60" x2="400" y2="100"/><line x1="470" y1="60" x2="470" y2="100"/>
+    <line x1="530" y1="60" x2="530" y2="100"/><line x1="590" y1="60" x2="590" y2="100"/>
+    <line x1="650" y1="60" x2="650" y2="100"/>
+    <line x1="150" y1="860" x2="150" y2="900"/><line x1="210" y1="860" x2="210" y2="900"/>
+    <line x1="270" y1="860" x2="270" y2="900"/><line x1="330" y1="860" x2="330" y2="900"/>
+    <line x1="400" y1="860" x2="400" y2="900"/><line x1="470" y1="860" x2="470" y2="900"/>
+    <line x1="530" y1="860" x2="530" y2="900"/><line x1="590" y1="860" x2="590" y2="900"/>
+    <line x1="650" y1="860" x2="650" y2="900"/>
+  </g>
+</svg>

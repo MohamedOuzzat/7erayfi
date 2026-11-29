@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <rect width="600" height="720" fill="#124737"/>
+  <circle cx="300" cy="260" r="170" fill="#1A6B52" stroke="#E7B94B" stroke-width="3" stroke-opacity="0.5"/>
+  <path d="M120 720 C120 530 190 455 300 455 C410 455 480 530 480 720 Z" fill="#D99B26"/>
+  <path d="M230 455 L300 555 L370 455 Z" fill="#FAF4E6"/>
+  <circle cx="300" cy="285" r="80" fill="#C98D5E"/>
+  <path d="M225 245 C225 185 375 185 375 245 Z" fill="#FAF4E6"/>
+  <path d="M250 320 Q300 365 350 320" stroke="#221810" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <text x="300" y="675" text-anchor="middle" fill="#FAF4E6" font-family="Georgia, serif" font-size="22" letter-spacing="4">MAÂLEM ABDELKADER · SAFI</text>
+</svg>

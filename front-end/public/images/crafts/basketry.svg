@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" fill="none">
+  <rect width="800" height="960" fill="#EFE4CC"/>
+  <line x1="400" y1="0" x2="400" y2="230" stroke="#221810" stroke-width="4"/>
+  <!-- Woven Doum Palm Lamp Shade -->
+  <path d="M330 230 H470 C570 315 625 460 610 610 H190 C175 460 230 315 330 230 Z" fill="#C99E5A" stroke="#7E4822" stroke-width="6"/>
+  <!-- Braided ribs -->
+  <g stroke="#7E4822" stroke-width="3" stroke-opacity="0.55" fill="none">
+    <path d="M285 280 Q400 320 515 280"/>
+    <path d="M245 360 Q400 410 555 360"/>
+    <path d="M215 445 Q400 500 585 445"/>
+    <path d="M198 530 Q400 585 602 530"/>
+  </g>
+  <ellipse cx="400" cy="610" rx="210" ry="28" fill="#5A3418"/>
+  <circle cx="400" cy="610" r="45" fill="#FFE694" fill-opacity="0.8"/>
+  <text x="400" y="865" text-anchor="middle" fill="#5C4B3C" font-family="Georgia, serif" font-size="24" letter-spacing="6">VANNERIE EN DOUM</text>
+</svg>

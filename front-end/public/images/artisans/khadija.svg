@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <rect width="600" height="720" fill="#5D1E2E"/>
+  <circle cx="300" cy="260" r="170" fill="#8E3249" stroke="#E7B94B" stroke-width="3" stroke-opacity="0.5"/>
+  <path d="M115 720 C115 530 190 455 300 455 C410 455 485 530 485 720 Z" fill="#FAF4E6"/>
+  <path d="M195 290 C195 190 240 155 300 155 C360 155 405 190 405 290 L425 485 H175 Z" fill="#E7B94B"/>
+  <circle cx="300" cy="285" r="76" fill="#D9A276"/>
+  <line x1="300" y1="455" x2="300" y2="625" stroke="#8E3249" stroke-width="10"/>
+  <text x="300" y="675" text-anchor="middle" fill="#8E3249" font-family="Georgia, serif" font-size="22" letter-spacing="4">LALLA KHADIJA · TÉTOUAN</text>
+</svg>

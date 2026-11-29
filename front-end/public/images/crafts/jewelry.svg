@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" fill="none">
+  <rect width="800" height="960" fill="#182238"/>
+  <circle cx="400" cy="440" r="240" stroke="#CBD5E1" stroke-width="4" stroke-opacity="0.35" stroke-dasharray="10 10"/>
+  <!-- Amazigh Silver Fibula & Amber Beads -->
+  <path d="M235 280 C235 470 300 540 400 540 C500 540 565 470 565 280" stroke="#E2E8F0" stroke-width="10" fill="none"/>
+  <circle cx="290" cy="470" r="22" fill="#D99B26" stroke="#E2E8F0" stroke-width="4"/>
+  <circle cx="510" cy="470" r="22" fill="#D99B26" stroke="#E2E8F0" stroke-width="4"/>
+  <polygon points="400,440 490,620 400,720 310,620" fill="#94A3B8" stroke="#F8FAFC" stroke-width="6"/>
+  <circle cx="400" cy="575" r="28" fill="#1A6B52" stroke="#E7B94B" stroke-width="5"/>
+  <text x="400" y="860" text-anchor="middle" fill="#E2E8F0" fill-opacity="0.8" font-family="Georgia, serif" font-size="24" letter-spacing="6">ARGENT DE TIZNIT</text>
+</svg>
