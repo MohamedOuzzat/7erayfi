@@ -34,9 +34,30 @@ use Illuminate\Support\Facades\Schema;
  *
  * Every relationship was verified to contain zero orphaned rows before this
  * migration was written.
+ *
+ * On databases created fresh (e.g. PostgreSQL), the original migrations already
+ * create these constraints, so each one is only added if it does not exist yet.
  */
 return new class extends Migration
 {
+    private function hasFk(string $table, string $name): bool
+    {
+        return collect(Schema::getForeignKeys($table))
+            ->contains(fn ($fk) => $fk['name'] === $name);
+    }
+
+    private function addFk(string $table, string $column, string $refTable, string $onDelete): void
+    {
+        if ($this->hasFk($table, "{$table}_{$column}_foreign")) {
+            return;
+        }
+
+        Schema::table($table, function (Blueprint $blueprint) use ($column, $refTable, $onDelete) {
+            $fk = $blueprint->foreign($column)->references('id')->on($refTable);
+            $onDelete === 'cascade' ? $fk->cascadeOnDelete() : $fk->nullOnDelete();
+        });
+    }
+
     public function up(): void
     {
         // ------------------------------------------------------------------
@@ -70,61 +91,39 @@ return new class extends Migration
         // orphan content. Rows that only *reference* a category or an order set
         // the reference to NULL instead, keeping the content alive.
         // ------------------------------------------------------------------
-        Schema::table('users', function (Blueprint $table) {
-            $table->foreign('role_id')->references('id')->on('roles')->nullOnDelete();
-        });
+        $this->addFk('users', 'role_id', 'roles', 'null');
 
-        Schema::table('posts', function (Blueprint $table) {
-            $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete();
-            $table->foreign('category_id')->references('id')->on('categories')->nullOnDelete();
-        });
+        $this->addFk('posts', 'user_id', 'users', 'cascade');
+        $this->addFk('posts', 'category_id', 'categories', 'null');
 
-        Schema::table('comments', function (Blueprint $table) {
-            $table->foreign('post_id')->references('id')->on('posts')->cascadeOnDelete();
-            $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete();
-        });
+        $this->addFk('comments', 'post_id', 'posts', 'cascade');
+        $this->addFk('comments', 'user_id', 'users', 'cascade');
 
-        Schema::table('cours', function (Blueprint $table) {
-            $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete();
-            $table->foreign('category_id')->references('id')->on('categories')->nullOnDelete();
-        });
+        $this->addFk('cours', 'user_id', 'users', 'cascade');
+        $this->addFk('cours', 'category_id', 'categories', 'null');
 
-        Schema::table('offers', function (Blueprint $table) {
-            $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete();
-            $table->foreign('category_id')->references('id')->on('categories')->nullOnDelete();
-        });
+        $this->addFk('offers', 'user_id', 'users', 'cascade');
+        $this->addFk('offers', 'category_id', 'categories', 'null');
 
-        Schema::table('orders', function (Blueprint $table) {
-            $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete();
-        });
+        $this->addFk('orders', 'user_id', 'users', 'cascade');
 
-        Schema::table('products', function (Blueprint $table) {
-            $table->foreign('user_id')->references('id')->on('users')->nullOnDelete();
-            $table->foreign('order_id')->references('id')->on('orders')->nullOnDelete();
-            $table->foreign('category_id')->references('id')->on('categories')->nullOnDelete();
-        });
+        $this->addFk('products', 'user_id', 'users', 'null');
+        $this->addFk('products', 'order_id', 'orders', 'null');
+        $this->addFk('products', 'category_id', 'categories', 'null');
 
-        Schema::table('demandes', function (Blueprint $table) {
-            // offer_id is intentionally omitted: it already has a constraint
-            // from 2026_05_01_000001.
-            $table->foreign('sender_id')->references('id')->on('users')->cascadeOnDelete();
-            $table->foreign('receiver_id')->references('id')->on('users')->cascadeOnDelete();
-        });
+        // offer_id is intentionally omitted: it already has a constraint
+        // from 2026_05_01_000001.
+        $this->addFk('demandes', 'sender_id', 'users', 'cascade');
+        $this->addFk('demandes', 'receiver_id', 'users', 'cascade');
 
-        Schema::table('messages', function (Blueprint $table) {
-            $table->foreign('sender_id')->references('id')->on('users')->cascadeOnDelete();
-            $table->foreign('receiver_id')->references('id')->on('users')->cascadeOnDelete();
-        });
+        $this->addFk('messages', 'sender_id', 'users', 'cascade');
+        $this->addFk('messages', 'receiver_id', 'users', 'cascade');
 
-        Schema::table('post_reports', function (Blueprint $table) {
-            $table->foreign('post_id')->references('id')->on('posts')->cascadeOnDelete();
-            $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete();
-        });
+        $this->addFk('post_reports', 'post_id', 'posts', 'cascade');
+        $this->addFk('post_reports', 'user_id', 'users', 'cascade');
 
-        Schema::table('cours_enrollments', function (Blueprint $table) {
-            $table->foreign('cours_id')->references('id')->on('cours')->cascadeOnDelete();
-            $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete();
-        });
+        $this->addFk('cours_enrollments', 'cours_id', 'cours', 'cascade');
+        $this->addFk('cours_enrollments', 'user_id', 'users', 'cascade');
     }
 
     public function down(): void
@@ -145,11 +144,15 @@ return new class extends Migration
         ];
 
         foreach ($keys as $table => $columns) {
-            Schema::table($table, function (Blueprint $blueprint) use ($columns): void {
-                foreach ($columns as $column) {
-                    $blueprint->dropForeign([$column]);
+            foreach ($columns as $column) {
+                if (! $this->hasFk($table, "{$table}_{$column}_foreign")) {
+                    continue;
                 }
-            });
+
+                Schema::table($table, function (Blueprint $blueprint) use ($column): void {
+                    $blueprint->dropForeign([$column]);
+                });
+            }
         }
     }
 };
