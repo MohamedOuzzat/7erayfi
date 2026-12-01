@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { Menu, Moon, ShoppingBag, Sun, User, X } from "lucide-react";
+import { Menu, LogOut, Moon, ShoppingBag, Sun, User, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useTheme } from "@/components/providers/ThemeProvider";
+import { useAuth } from "@/components/providers/AuthProvider";
 import { useCartFavorites } from "@/components/providers/CartFavoritesProvider";
 import { AmbientAudioToggle } from "@/components/layout/AmbientAudioToggle";
 import type { Locale } from "@/types/craft";
@@ -22,7 +23,8 @@ export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
-  const { totalItems, setCartOpen } = useCartFavorites();
+  const { isAuthenticated, user, signOut } = useAuth();
+  const { totalItems, setCartOpen, notify } = useCartFavorites();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
@@ -36,6 +38,13 @@ export function Navbar() {
 
   const switchLocale = (nextLocale: Locale) => {
     router.replace(pathname, { locale: nextLocale });
+  };
+
+  const handleLogout = () => {
+    signOut();
+    setMobileOpen(false);
+    notify("You have been signed out. Bslama! 👋");
+    router.push("/");
   };
 
   return (
@@ -134,14 +143,27 @@ export function Navbar() {
           </button>
 
           {/* Auth Link */}
-          <Link
-            href="/auth/login"
-            aria-label={t("login")}
-            className="hidden h-9 items-center gap-1.5 rounded-full border border-[var(--border-ornate)] bg-[var(--bg-elevated)] px-3.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--majorelle)] sm:inline-flex"
-          >
-            <User className="h-3.5 w-3.5 text-[var(--terracotta)]" />
-            <span>{t("login")}</span>
-          </Link>
+          {isAuthenticated ? (
+            <button
+              type="button"
+              onClick={handleLogout}
+              aria-label={t("logout")}
+              title={user ? `${t("logout")} · ${user.name}` : t("logout")}
+              className="hidden h-9 items-center gap-1.5 rounded-full border border-[var(--border-ornate)] bg-[var(--bg-elevated)] px-3.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--terracotta)] sm:inline-flex"
+            >
+              <LogOut className="h-3.5 w-3.5 text-[var(--terracotta)]" />
+              <span>{t("logout")}</span>
+            </button>
+          ) : (
+            <Link
+              href="/auth/login"
+              aria-label={t("login")}
+              className="hidden h-9 items-center gap-1.5 rounded-full border border-[var(--border-ornate)] bg-[var(--bg-elevated)] px-3.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--majorelle)] sm:inline-flex"
+            >
+              <User className="h-3.5 w-3.5 text-[var(--terracotta)]" />
+              <span>{t("login")}</span>
+            </Link>
+          )}
 
           {/* Cart Button */}
           <button
@@ -192,13 +214,24 @@ export function Navbar() {
             >
               {t("contact")}
             </Link>
-            <Link
-              href="/auth/login"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl px-3 py-2 text-sm font-semibold text-[var(--majorelle)]"
-            >
-              {t("login")}
-            </Link>
+            {isAuthenticated ? (
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="flex items-center gap-2 rounded-xl px-3 py-2 text-start text-sm font-semibold text-[var(--terracotta)]"
+              >
+                <LogOut className="h-4 w-4" />
+                {t("logout")}
+              </button>
+            ) : (
+              <Link
+                href="/auth/login"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-xl px-3 py-2 text-sm font-semibold text-[var(--majorelle)]"
+              >
+                {t("login")}
+              </Link>
+            )}
             <div className="mt-2 flex items-center gap-2 pt-2 border-t border-[var(--border-subtle)]">
               {LOCALES.map((loc) => (
                 <button

@@ -10,6 +10,7 @@ import {
 } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { AuthProvider } from "@/components/providers/AuthProvider";
 import { CartFavoritesProvider } from "@/components/providers/CartFavoritesProvider";
 import { LenisProvider } from "@/components/providers/LenisProvider";
 import {
@@ -107,19 +108,21 @@ export default async function LocaleLayout({
       <body className="tadelakt-texture min-h-full flex flex-col">
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
-            <CartFavoritesProvider>
-              <LenisProvider>
-                <Preloader />
-                <ScrollProgressBorder />
-                <CustomCursor />
-                <Navbar />
-                <CartDrawer />
-                <main className="flex-1 flex flex-col">
-                  <ArchPageTransition>{children}</ArchPageTransition>
-                </main>
-                <Footer />
-              </LenisProvider>
-            </CartFavoritesProvider>
+            <AuthProvider>
+              <CartFavoritesProvider>
+                <LenisProvider>
+                  <Preloader />
+                  <ScrollProgressBorder />
+                  <CustomCursor />
+                  <Navbar />
+                  <CartDrawer />
+                  <main className="flex-1 flex flex-col">
+                    <ArchPageTransition>{children}</ArchPageTransition>
+                  </main>
+                  <Footer />
+                </LenisProvider>
+              </CartFavoritesProvider>
+            </AuthProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

@@ -8,6 +8,7 @@ import { CRAFT_CATEGORIES } from "@/data/categories";
 import { ZelligePattern } from "@/components/ornaments/ZelligePattern";
 import { ArabesqueCorners } from "@/components/ornaments/ArabesqueCorner";
 import { useCartFavorites } from "@/components/providers/CartFavoritesProvider";
+import { useAuth } from "@/components/providers/AuthProvider";
 import { authService } from "@/services/authService";
 import { pickLocale } from "@/lib/utils";
 import type { CategorySlug, CitySlug, Locale } from "@/types/craft";
@@ -17,6 +18,7 @@ export default function RegisterPage() {
   const t = useTranslations("auth");
   const router = useRouter();
   const { notify } = useCartFavorites();
+  const { signIn } = useAuth();
 
   const [role, setRole] = useState<"customer" | "artisan">("customer");
   const [name, setName] = useState("");
@@ -33,6 +35,7 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       const res = await authService.register({ name, email, password, role, city, craft });
+      signIn(res.user);
       notify(`Marhaban, ${res.user.name}! 🎉`);
       router.push(role === "artisan" ? "/dashboard" : "/marketplace");
     } catch (err) {

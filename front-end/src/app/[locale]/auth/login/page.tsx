@@ -6,12 +6,14 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { ZelligePattern } from "@/components/ornaments/ZelligePattern";
 import { ArabesqueCorners } from "@/components/ornaments/ArabesqueCorner";
 import { useCartFavorites } from "@/components/providers/CartFavoritesProvider";
+import { useAuth } from "@/components/providers/AuthProvider";
 import { authService } from "@/services/authService";
 
 export default function LoginPage() {
   const t = useTranslations("auth");
   const router = useRouter();
   const { notify } = useCartFavorites();
+  const { signIn } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -24,6 +26,7 @@ export default function LoginPage() {
     setLoading(true);
     try {
       const res = await authService.login({ email, password });
+      signIn(res.user);
       notify(`Marhaban, ${res.user.name}! 🌟`);
       router.push(res.user.role === "artisan" ? "/dashboard" : "/marketplace");
     } catch (err) {
