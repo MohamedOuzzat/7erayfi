@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" fill="none">
+  <rect width="800" height="960" fill="#4D1928"/>
+  <!-- Stylized Emerald Velvet Caftan Silhouette -->
+  <path d="M320 185 L220 265 L145 480 L235 505 L275 360 L255 795 H545 L525 360 L565 505 L655 480 L580 265 L480 185 C455 230 345 230 320 185 Z" fill="#1A6B52" stroke="#E7B94B" stroke-width="6"/>
+  <!-- Gold Sfifa Center Braid -->
+  <line x1="400" y1="220" x2="400" y2="795" stroke="#E7B94B" stroke-width="14"/>
+  <!-- Aakad Buttons -->
+  <g fill="#FAF4E6">
+    <circle cx="400" cy="270" r="5"/><circle cx="400" cy="310" r="5"/><circle cx="400" cy="350" r="5"/>
+    <circle cx="400" cy="390" r="5"/><circle cx="400" cy="430" r="5"/><circle cx="400" cy="470" r="5"/>
+  </g>
+  <!-- Belt (Mdamma) -->
+  <rect x="275" y="470" width="250" height="42" rx="10" fill="#E7B94B" stroke="#221810" stroke-width="4"/>
+  <circle cx="400" cy="491" r="14" fill="#8E3249" stroke="#FAF4E6" stroke-width="3"/>
+  <text x="400" y="875" text-anchor="middle" fill="#F6EEDC" fill-opacity="0.78" font-family="Georgia, serif" font-size="24" letter-spacing="6">CAFTAN DE TÉTOUAN</text>
+</svg>

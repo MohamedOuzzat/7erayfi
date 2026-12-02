@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" fill="none">
+  <defs>
+    <radialGradient id="amberL" cx="50%" cy="52%" r="48%">
+      <stop offset="0%" stop-color="#FFE793" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#D99B26" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0A1026" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="960" fill="#0B1124"/>
+  <rect width="800" height="960" fill="url(#amberL)"/>
+  <!-- Hanging chain -->
+  <line x1="400" y1="0" x2="400" y2="175" stroke="#E7B94B" stroke-width="5"/>
+  <!-- Cupola -->
+  <path d="M290 310 C290 215 345 180 400 180 C455 180 510 215 510 310 Z" fill="#9E6B20" stroke="#E7B94B" stroke-width="5"/>
+  <!-- Body -->
+  <path d="M250 310 L210 610 L275 720 H525 L590 610 L550 310 Z" fill="#C98D2B" stroke="#E7B94B" stroke-width="5"/>
+  <!-- Glowing pierced Moorish arch -->
+  <path d="M315 680 V445 C315 390 355 360 400 360 C445 360 485 390 485 445 V680 Z" fill="#FFF2BA" stroke="#221810" stroke-width="5"/>
+  <!-- Star lattice -->
+  <path d="M400 420 L422 485 L485 505 L422 525 L400 590 L378 525 L315 505 L378 485 Z" fill="#D99B26"/>
+  <path d="M350 720 L400 815 L450 720 Z" fill="#E7B94B"/>
+  <text x="400" y="890" text-anchor="middle" fill="#F6EEDC" fill-opacity="0.75" font-family="Georgia, serif" font-size="24" letter-spacing="6">LAITON DE MARRAKECH</text>
+</svg>

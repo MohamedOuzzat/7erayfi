@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" fill="none">
+  <rect width="800" height="960" fill="#F1E4C8"/>
+  <circle cx="400" cy="470" r="260" fill="#D99B26" fill-opacity="0.16"/>
+  <!-- Amber glass argan bottle -->
+  <rect x="345" y="210" width="110" height="80" rx="12" fill="#221810"/>
+  <rect x="285" y="305" width="230" height="390" rx="38" fill="#C87A19" stroke="#221810" stroke-width="5"/>
+  <rect x="315" y="395" width="170" height="210" rx="12" fill="#FAF4E6" stroke="#D99B26" stroke-width="3"/>
+  <circle cx="400" cy="465" r="32" fill="#1A6B52"/>
+  <path d="M400 442 C416 462 416 485 400 492 C384 485 384 462 400 442 Z" fill="#E7B94B"/>
+  <text x="400" y="545" text-anchor="middle" fill="#221810" font-family="Georgia, serif" font-size="22" font-weight="bold">ARGAN</text>
+  <text x="400" y="855" text-anchor="middle" fill="#5C4B3C" font-family="Georgia, serif" font-size="24" letter-spacing="6">OR LIQUIDE DU SOUSS</text>
+</svg>

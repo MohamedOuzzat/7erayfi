@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" fill="none">
+  <defs>
+    <linearGradient id="bgZ" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#142982"/>
+      <stop offset="100%" stop-color="#0A1026"/>
+    </linearGradient>
+    <radialGradient id="glowZ" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#E7B94B" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#1F3FBF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="960" fill="url(#bgZ)"/>
+  <rect width="800" height="960" fill="url(#glowZ)"/>
+  <!-- Outer geometric Khatam grid -->
+  <g stroke="#E7B94B" stroke-opacity="0.24" stroke-width="2">
+    <rect x="140" y="220" width="520" height="520"/>
+    <rect x="140" y="220" width="520" height="520" transform="rotate(45 400 480)"/>
+  </g>
+  <!-- Center 8-point cobalt & terracotta star -->
+  <rect x="240" y="320" width="320" height="320" fill="#1F3FBF" stroke="#F6EEDC" stroke-width="5"/>
+  <rect x="240" y="320" width="320" height="320" transform="rotate(45 400 480)" fill="#C45A3B" fill-opacity="0.88" stroke="#E7B94B" stroke-width="5"/>
+  <rect x="305" y="385" width="190" height="190" fill="#1A6B52" stroke="#F6EEDC" stroke-width="4"/>
+  <rect x="305" y="385" width="190" height="190" transform="rotate(45 400 480)" fill="#D99B26" stroke="#0A1026" stroke-width="4"/>
+  <circle cx="400" cy="480" r="56" fill="#F6EEDC" stroke="#1F3FBF" stroke-width="6"/>
+  <circle cx="400" cy="480" r="22" fill="#1F3FBF"/>
+  <text x="400" y="860" text-anchor="middle" fill="#F6EEDC" fill-opacity="0.7" font-family="Georgia, serif" font-size="24" letter-spacing="6">ZELLIGE DE FÈS</text>
+</svg>

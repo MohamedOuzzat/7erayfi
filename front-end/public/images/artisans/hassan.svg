@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <rect width="600" height="720" fill="#47230B"/>
+  <circle cx="300" cy="260" r="170" fill="#7E4822" stroke="#E7B94B" stroke-width="3" stroke-opacity="0.5"/>
+  <path d="M120 720 C120 530 190 455 300 455 C410 455 480 530 480 720 Z" fill="#1F3FBF"/>
+  <path d="M260 455 L300 540 L340 455 Z" fill="#FAF4E6"/>
+  <circle cx="300" cy="285" r="80" fill="#D49B6A"/>
+  <path d="M225 245 C225 185 375 185 375 245 Z" fill="#D99B26"/>
+  <text x="300" y="675" text-anchor="middle" fill="#FAF4E6" font-family="Georgia, serif" font-size="22" letter-spacing="4">MAÂLEM HASSAN · ESSAOUIRA</text>
+</svg>
